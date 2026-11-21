@@ -6,7 +6,7 @@
 #SBATCH --time=24:00:00
 #SBATCH --mem=50GB
 #SBATCH --gres=gpu:1
-#SBATCH --array=0-3%2
+#SBATCH --array=0-4%2
 #SBATCH --output=.slurm/lm_eval_babybabellm_models_%A_%a.out
 #SBATCH --error=.slurm/lm_eval_babybabellm_models_%A_%a.err
 
@@ -35,17 +35,18 @@ fi
 num_fewshot=0
 
 # Five evaluations, with at most two running at the same time:
-#   0: Hugging Face Danish baseline     3: local English checkpoint
-#   1: Hugging Face English baseline
+#   0: Hugging Face Danish baseline     4: local 5 epoc English checkpoint
+#   1: Hugging Face English baseline    
 #   2: local Danish checkpoint
+#   3: local 10 epoc English checkpoint
 declare -a lang_codes=(
-    "dan" "eng" "dan" "eng"
+    "dan" "eng" "dan" "eng" "eng"
 )
 declare -a model_sources=(
-    "hf" "hf" "local" "local"
+    "hf" "hf" "local" "local" "local"
 )
 declare -a local_checkpoint_dirs=(
-    "" "" "dan-rev05f1-a100" "eng10-revc5a3-a100"
+    "" "" "dan-rev05f1-a100" "eng10-revc5a3-a100" "eng5-revc5a3-a100"
 )
 
 # Select this array entry.
