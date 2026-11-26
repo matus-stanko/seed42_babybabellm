@@ -24,6 +24,6 @@ To run the evaluation script we modified you must download the tasks folder and 
 ```
 gpt2_evaluation/   evaluation of the released HF models (lm-eval job script, environment, outputs)
 gpt2_training/     our GPT-2 training: modified train.py, the authors' small_config.json, job scripts, frozen requirements, logs
-qwen3/training/    Qwen3-0.6B training job scripts and logs (Danish 10 ep, English 5 and 10 ep)
+qwen3/training/    Qwen3-0.6B training job scripts and logs (Danish 10 ep, English 5 and 10 ep), train.py, qwen3_config.json, requirements_qwen.txt
 qwen3/evaluation/  Qwen3 lm-eval job scripts, logs and result JSON files
 ```
