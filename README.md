@@ -13,10 +13,11 @@ All jobs were run on the ITU HPC cluster with SLURM. See the report for hyperpar
 
 ## Running the code
  
-For training, everything needed is inside `gpt2_training/` and `qwen3/training/`. Submit the GPT-2 job scripts from inside `gpt2_training/`, as they refer to `train.py`, `small_config.json` and `logs/` by relative path.
+For training, everything needed is inside `gpt2_training/` and `qwen3/training/`. Submit the GPT-2 job scripts from inside `gpt2_training/`, as they refer to `train.py`, `small_config.json` and `logs/` by relative path.     
+For the Qwen3 bonus, submit the training job scripts from inside `qwen3/training/`. 
 
-To run the evaluation script we modified you must download the tasks folder and evaluation data folder from their repository and put them in the `gpt2_evaluation/` folder here. You will also need to train your own local model following our training script and put the model checkpoints in a folder called "models" in the `gpt2_evaluation/` folder. Once that is done the code is runnable by cloning the repository and **running the scripts from the `gpt2_evaluation/` folder**. 
-
+To run the evaluation script we modified you must download the tasks folder and evaluation data folder from their repository and put them in the `gpt2_evaluation/` folder here. You will also need to train your own local model following our training script and put the model checkpoints in a folder called "models" in the `gpt2_evaluation/` folder. Once that is done the code is runnable by cloning the repository and **running the scripts from the `gpt2_evaluation/` folder**.    
+The Qwen3 evaluation scripts in `qwen3/evaluation/` use absolute paths from our HPC home directory (the location of the authors' `multilingual-evaluation` repository and of the trained model), so these paths must be changed to your own before running them.
 
 
 ## Structure
