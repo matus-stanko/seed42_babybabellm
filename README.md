@@ -15,7 +15,7 @@ All jobs were run on the ITU HPC cluster with SLURM. See the report for hyperpar
  
 For training, everything needed is inside `gpt2_training/` and `qwen3/training/`. Submit the GPT-2 job scripts from inside `gpt2_training/`, as they refer to `train.py`, `small_config.json` and `logs/` by relative path.
 
-To run the evaluation script we modified you must download the tasks folder and evaluation data folder from their repository and put them in the root here. Once that is done the code is runnable by cloning the repository and **running the scripts from the repo root**.
+To run the evaluation script we modified you must download the tasks folder and evaluation data folder from their repository and put them in the gpt2evaluation folder here. you will also need to train your own local model following our training script and put the model checkpoints in a folder called "models" in the gpt2evaluation folder. Once that is done the code is runnable by cloning the repository and **running the scripts from the gpt2evaluation folder**. 
 
 
 
